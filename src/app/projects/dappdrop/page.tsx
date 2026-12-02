@@ -39,10 +39,10 @@ function DappDropDiagram() {
           <span className="text-2xl font-bold leading-none text-ink md:hidden">↓</span>
           <span className="hidden md:block text-2xl font-bold leading-none text-ink">→</span>
         </div>
-        <div className="border-2 border-ink bg-ink px-4 py-4 text-paper">
-          <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-paper/70">On-chain</p>
+        <div className="border-2 border-cobalt bg-cobalt px-4 py-4 text-white">
+          <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-cobalt-soft">On-chain</p>
           <p className="mt-1 text-[1.1rem] font-extrabold leading-tight">Web3Campaigns contract</p>
-          <p className="mt-1 text-[15px] text-paper/85">Escrow and claims, plus NFT, reward and fee modules. Not upgradeable.</p>
+          <p className="mt-1 text-[15px] text-cobalt-soft">Escrow and claims, plus NFT, reward and fee modules. Not upgradeable.</p>
         </div>
       </div>
     </figure>

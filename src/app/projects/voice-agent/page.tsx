@@ -4,10 +4,10 @@ import { Bullets, CaseHeader, CaseStudyShell, Decision, Facts, Section, TalkCta 
 // The 3-second version of the system: one headline, three boxes in a line, one branch to the doctor.
 function Box({ kicker, title, sub, strong = false }: { kicker: string; title: string; sub: string; strong?: boolean }) {
   return (
-    <div className={`h-full border-2 border-ink px-4 py-4 ${strong ? "bg-ink text-paper" : "bg-paper text-ink"}`}>
-      <p className={`text-[13px] font-medium uppercase tracking-[0.08em] ${strong ? "text-paper/70" : "text-ink-3"}`}>{kicker}</p>
+    <div className={`h-full border-2 px-4 py-4 ${strong ? "border-cobalt bg-cobalt text-white" : "border-ink bg-paper text-ink"}`}>
+      <p className={`text-[13px] font-medium uppercase tracking-[0.08em] ${strong ? "text-cobalt-soft" : "text-ink-3"}`}>{kicker}</p>
       <p className="mt-1 text-[1.2rem] font-extrabold leading-tight tracking-[-0.02em]">{title}</p>
-      <p className={`mt-1 text-[15px] ${strong ? "text-paper/85" : "text-ink-2"}`}>{sub}</p>
+      <p className={`mt-1 text-[15px] ${strong ? "text-cobalt-soft" : "text-ink-2"}`}>{sub}</p>
     </div>
   );
 }
