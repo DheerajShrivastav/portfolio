@@ -1,5 +1,56 @@
 import type { Metadata } from "next";
-import { Bullets, CaseHeader, CaseStudyShell, Decision, Facts, Flow, Section, TalkCta } from "@/components/CaseStudy";
+import { Bullets, CaseHeader, CaseStudyShell, Decision, Facts, Section, TalkCta } from "@/components/CaseStudy";
+
+// The 3-second version of the system: one headline, three boxes in a line, one branch to the doctor.
+function Box({ kicker, title, sub, strong = false }: { kicker: string; title: string; sub: string; strong?: boolean }) {
+  return (
+    <div className={`h-full border-2 px-4 py-4 ${strong ? "border-cobalt bg-cobalt text-white" : "border-ink bg-paper text-ink"}`}>
+      <p className={`text-[13px] font-medium uppercase tracking-[0.08em] ${strong ? "text-cobalt-soft" : "text-ink-3"}`}>{kicker}</p>
+      <p className="mt-1 text-[1.2rem] font-extrabold leading-tight tracking-[-0.02em]">{title}</p>
+      <p className={`mt-1 text-[15px] ${strong ? "text-cobalt-soft" : "text-ink-2"}`}>{sub}</p>
+    </div>
+  );
+}
+
+function Wire({ label }: { label: string }) {
+  return (
+    <div className="flex md:flex-col items-center justify-center gap-2 py-2 md:py-0 md:px-1 text-ink" aria-hidden="true">
+      <span className="text-[13px] font-medium text-ink-3 whitespace-nowrap">{label}</span>
+      <span className="text-2xl font-bold leading-none md:hidden">⇅</span>
+      <span className="hidden md:block text-2xl font-bold leading-none">⇄</span>
+    </div>
+  );
+}
+
+function VoiceAgentDiagram() {
+  return (
+    <figure className="border-2 border-ink p-5 md:p-8" aria-labelledby="voice-diagram-caption">
+      <figcaption id="voice-diagram-caption" className="text-ink text-xl md:text-2xl font-extrabold leading-snug tracking-[-0.01em] max-w-[36ch] [text-wrap:balance]">
+        One model listens and speaks. The harness sets the rules. A doctor approves the reports.
+      </figcaption>
+      <p className="sr-only">
+        A patient or doctor talks to the harness over live audio. The harness, written in Node.js and TypeScript, sets strict rules and a curated
+        dataset for each session and streams audio to and from Gemini Live, which turns speech into speech. Report drafts from the harness go to a
+        doctor for approval.
+      </p>
+      <div className="mt-6 md:mt-8 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-x-2" aria-hidden="true">
+        <Box kicker="Web or app" title="Patient, doctor" sub="Any language" />
+        <Wire label="live audio" />
+        <Box kicker="TypeScript" title="Harness" sub="Rules + curated data" strong />
+        <Wire label="live audio" />
+        <Box kicker="Native audio" title="Gemini Live" sub="Speech to speech" />
+
+        <div className="md:col-start-3 flex items-center justify-center gap-2 py-2 text-ink">
+          <span className="text-2xl font-bold leading-none">↓</span>
+          <span className="text-[13px] font-medium text-ink-3"><span className="md:hidden">harness sends a </span>report draft</span>
+        </div>
+        <div className="md:col-start-3">
+          <Box kicker="Human check" title="Doctor approves" sub="Before it goes out" />
+        </div>
+      </div>
+    </figure>
+  );
+}
 
 const title = "Real-time voice AI agent case study | Dheeraj Shrivastav";
 const description =
@@ -50,20 +101,7 @@ export default function VoiceAgentCaseStudy() {
       </Section>
 
       <Section title="How it works">
-        <Flow
-          caption="Voice in and voice out stream over WebSockets; one native-audio model listens and speaks."
-          nodes={[
-            { label: "Patient / doctor (web or app)", note: "Voice in ⇄ voice out, over WebSockets" },
-            {
-              label: "Node.js / TypeScript harness",
-              children: [
-                { label: "Session setup", note: "Strict rules + curated dataset in context" },
-                { label: "Report drafts", note: "Sent for doctor approval" },
-              ],
-            },
-            { label: "Gemini Live (native audio)", note: "One model: speech in → speech out" },
-          ]}
-        />
+        <VoiceAgentDiagram />
         <p>
           Audio streams both ways over WebSockets. There is no separate transcription or text-to-speech service in the
           loop: Gemini Live listens and speaks natively, in a natural-sounding voice. The harness decides what each session
