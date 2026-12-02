@@ -1,5 +1,53 @@
 import type { Metadata } from "next";
-import { Bullets, CaseHeader, CaseStudyShell, Decision, Facts, Finding, Flow, Screens, Section, TalkCta } from "@/components/CaseStudy";
+import { Bullets, CaseHeader, CaseStudyShell, Decision, Facts, Finding, Screens, Section, TalkCta } from "@/components/CaseStudy";
+
+// The 3-second version: one headline, the four steps money goes through, then the parts that run them.
+const steps = [
+  { no: "01", title: "Host locks rewards", sub: "Into escrow, before anyone starts" },
+  { no: "02", title: "Tasks are checked", sub: "The app verifies and signs (EIP-712)" },
+  { no: "03", title: "Winners list published", sub: "Merkle root + 24h dispute window" },
+  { no: "04", title: "Winners claim", sub: "Paid straight from escrow" },
+];
+
+function DappDropDiagram() {
+  return (
+    <figure className="border-2 border-ink p-5 md:p-8" aria-labelledby="dappdrop-diagram-caption">
+      <figcaption id="dappdrop-diagram-caption" className="text-ink text-xl md:text-2xl font-extrabold leading-snug tracking-[-0.01em] max-w-[34ch] [text-wrap:balance]">
+        Rewards are locked first. Only a published list can claim them.
+      </figcaption>
+
+      <ol className="mt-6 md:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-6">
+        {steps.map((s, i) => (
+          <li key={s.no} className={`border-t-4 border-ink pt-3 `}>
+            <span className="block tabular text-[2.25rem] font-black leading-none tracking-[-0.05em] text-ink" aria-hidden="true">
+              {s.no}
+            </span>
+            <span className="mt-2 block text-[1.15rem] font-extrabold leading-tight tracking-[-0.01em] text-ink">{s.title}</span>
+            <span className="mt-1 block text-[15px] text-ink-2">{s.sub}</span>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-8 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-y-2 md:gap-x-3 items-stretch">
+        <div className="border-2 border-ink bg-paper px-4 py-4 text-ink">
+          <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-3">Off-chain</p>
+          <p className="mt-1 text-[1.1rem] font-extrabold leading-tight">Next.js app + workers</p>
+          <p className="mt-1 text-[15px] text-ink-2">Login, task checks, EIP-712 signer, subgraph, keeper, relayer (not live yet)</p>
+        </div>
+        <div className="flex md:flex-col items-center justify-center gap-2 py-1 md:py-0 md:px-1" aria-hidden="true">
+          <span className="text-[13px] font-medium text-ink-3 whitespace-nowrap">signatures</span>
+          <span className="text-2xl font-bold leading-none text-ink md:hidden">↓</span>
+          <span className="hidden md:block text-2xl font-bold leading-none text-ink">→</span>
+        </div>
+        <div className="border-2 border-ink bg-ink px-4 py-4 text-paper">
+          <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-paper/70">On-chain</p>
+          <p className="mt-1 text-[1.1rem] font-extrabold leading-tight">Web3Campaigns contract</p>
+          <p className="mt-1 text-[15px] text-paper/85">Escrow and claims, plus NFT, reward and fee modules. Not upgradeable.</p>
+        </div>
+      </div>
+    </figure>
+  );
+}
 
 const title = "DappDrop case study | Dheeraj Shrivastav";
 const description =
@@ -82,31 +130,7 @@ export default function DappDropCaseStudy() {
       </Section>
 
       <Section title="How it is built">
-        <Flow
-          caption="Off-chain app and workers above; the core contract and its satellite modules below."
-          nodes={[
-            {
-              label: "Next.js app",
-              note: "SIWE login, campaign wizard, claims",
-              children: [
-                { label: "API routes", note: "Task checks (Discord, Telegram, proof-of-humanity) → EIP-712 signer" },
-                { label: "The Graph subgraph", note: "Falls back to direct RPC reads" },
-                {
-                  label: "Workers",
-                  children: [
-                    { label: "Keeper", note: "Ends campaigns on schedule" },
-                    { label: "Relayer", note: "Gasless claims; built, not yet live" },
-                  ],
-                },
-              ],
-            },
-            {
-              label: "Web3Campaigns (core contract)",
-              note: "Satellites, pinned per campaign",
-              children: [{ label: "NFTSettlementModule" }, { label: "OnChainRewardModule" }, { label: "FeeModule" }],
-            },
-          ]}
-        />
+        <DappDropDiagram />
         <p>
           The core contract handles the campaign lifecycle (Draft → Open → Ended → Closed, or Cancelled), escrow and
           claims. Reward modes beyond Merkle payouts, NFT custody and fees live in separately deployed satellite
