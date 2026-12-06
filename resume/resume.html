@@ -15,6 +15,9 @@
     font-size: 9.5pt;
     line-height: 1.32;
     color: #111;
+    /* No "ff"/"fi" ligatures: parsers read them as one glyph and miss words like "hand-offs". */
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0;
   }
   a { color: inherit; text-decoration: none; }
   header { text-align: center; margin-bottom: 7pt; }
@@ -41,10 +44,10 @@
   .skills div { margin-bottom: 1.5pt; }
   .phone-only { display: none; }
 
-  /* Variants (?variant=ai | web3). Same facts, different emphasis and order. */
+  /* Variants (?variant=ai | agents | web3). Same facts, different emphasis and order. */
   /* Section order for web3 is set by the script at the bottom (normal flow keeps margins collapsing). */
   [data-v] { display: none !important; }
-  body.v-ai [data-v~="ai"], body.v-web3 [data-v~="web3"] { display: revert !important; }
+  body.v-ai [data-v~="ai"], body.v-agents [data-v~="agents"], body.v-web3 [data-v~="web3"] { display: revert !important; }
 </style>
 </head>
 <body>
@@ -52,6 +55,7 @@
 <header>
   <h1>Dheeraj Shrivastav</h1>
   <div class="tagline" data-v="ai">Software Engineer | Workflow Automation &amp; Backend | TypeScript, Next.js, PostgreSQL</div>
+  <div class="tagline" data-v="agents">Software Engineer | AI Agents &amp; Backend | TypeScript, Node.js, PostgreSQL</div>
   <div class="tagline" data-v="web3">Smart Contract &amp; Backend Engineer | Solidity, Foundry, TypeScript</div>
   <div class="contact">
     <span>Maharashtra, India</span>
@@ -66,12 +70,18 @@
 <section id="s-summary">
   <h2>Summary</h2>
   <p class="summary" data-v="ai">
-    Software engineer who owns features from first spec to production. I learn how the work actually happens, automate it with tested
+    Software engineer with 3 years of shipping production software, owning features from first spec to production. I learn how the work actually happens, automate it with tested
     TypeScript, and use AI only where a step needs it. At work I build core parts of a diagnostics company's lab-operations platform.
     Founder of DappDrop, an on-chain rewards protocol (Sepolia, pre-launch).
   </p>
+  <p class="summary" data-v="agents">
+    Software engineer with 3 years of shipping production software, now building production AI systems with code-side checks. At a diagnostics company I built the pipeline and
+    internal agents inside the team's real-time voice agent (Gemini Live), tuned the session harness for lower token cost, and
+    designed a doctor-in-the-loop report flow so nothing goes out without clinician sign-off. Patients and doctors use the voice
+    agent daily; manual physician work on that flow is down ~65%.
+  </p>
   <p class="summary" data-v="web3">
-    Smart contract and backend engineer. Building DappDrop, an on-chain rewards protocol (Sepolia, pre-launch: escrow, Merkle
+    Smart contract and backend engineer with 3 years of shipping production software. Building DappDrop, an on-chain rewards protocol (Sepolia, pre-launch: escrow, Merkle
     settlement, EIP-712 attestations) gated by Foundry unit and invariant tests; its invariant suite caught a high-severity fund drain before launch. Day job: building core parts of a
     diagnostics company's lab-operations platform in TypeScript, replacing manual hand-offs with tested automation.
   </p>
@@ -86,9 +96,9 @@
     <ul>
       <li>Led the report pipeline that folded a second app into the lab-operations platform: lab uploads reach the report engine and return automatically, removing ~3 manual hand-offs per report.</li>
       <li>Built the notification system solo: event-driven email and WhatsApp updates with signed delivery webhooks, retries with backoff and no duplicate sends (87 tests).</li>
-      <li data-v="ai">Built an LLM parser that pre-fills cases from WhatsApp orders; the model only copies text, and code verifies every value.</li>
-      <li data-v="ai">Led the clinician review workspace and partner-lab portal; no report is released without clinician sign-off.</li>
-      <li>Co-built a real-time voice agent (Gemini Live) patients and doctors use daily; manual physician work down 65%.</li>
+      <li data-v="ai agents">Built an LLM parser that pre-fills cases from WhatsApp orders; the model only copies text, and code verifies every value.</li>
+      <li data-v="ai agents">Led the clinician review workspace and partner-lab portal; no report is released without clinician sign-off.</li>
+      <li>Co-built a real-time voice agent (Gemini Live) patients and doctors use daily; manual physician work down ~65%.</li>
     </ul>
   </div>
 
@@ -126,7 +136,7 @@
     </ul>
   </div>
 
-  <div class="entry" data-v="ai">
+  <div class="entry" data-v="ai agents">
     <div class="row"><span><b><a href="https://github.com/DheerajShrivastav/aws-deploy-ai">AWS Deploy AI</a></b>: natural-language AWS deployments (solo)</span><span class="meta">2025</span></div>
     <div class="sub">TypeScript, MCP, AWS Bedrock (Claude), S3, CloudFront, Lambda, GitHub OAuth, Next.js</div>
     <ul>
@@ -172,8 +182,9 @@
 
 <script>
   const params = new URLSearchParams(location.search);
-  const web3 = params.get("variant") === "web3";
-  document.body.classList.add(web3 ? "v-web3" : "v-ai");
+  const variant = ["web3", "agents"].includes(params.get("variant")) ? params.get("variant") : "ai";
+  const web3 = variant === "web3";
+  document.body.classList.add(`v-${variant}`);
   if (web3) {
     // Projects before Experience, and the Web3 skills line first.
     const $ = (s) => document.querySelector(s);
