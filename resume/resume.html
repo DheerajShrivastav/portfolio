@@ -15,6 +15,9 @@
     font-size: 9.5pt;
     line-height: 1.32;
     color: #111;
+    /* No "ff"/"fi" ligatures: parsers read them as one glyph and miss words like "hand-offs". */
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0;
   }
   a { color: inherit; text-decoration: none; }
   header { text-align: center; margin-bottom: 7pt; }
@@ -67,18 +70,18 @@
 <section id="s-summary">
   <h2>Summary</h2>
   <p class="summary" data-v="ai">
-    Software engineer who owns features from first spec to production. I learn how the work actually happens, automate it with tested
+    Software engineer with 3 years of shipping production software, owning features from first spec to production. I learn how the work actually happens, automate it with tested
     TypeScript, and use AI only where a step needs it. At work I build core parts of a diagnostics company's lab-operations platform.
     Founder of DappDrop, an on-chain rewards protocol (Sepolia, pre-launch).
   </p>
   <p class="summary" data-v="agents">
-    Software engineer who ships production AI systems with code-side checks. At a diagnostics company I built the pipeline and
+    Software engineer with 3 years of shipping production software, now building production AI systems with code-side checks. At a diagnostics company I built the pipeline and
     internal agents inside the team's real-time voice agent (Gemini Live), tuned the session harness for lower token cost, and
     designed a doctor-in-the-loop report flow so nothing goes out without clinician sign-off. Patients and doctors use the voice
     agent daily; manual physician work on that flow is down ~65%.
   </p>
   <p class="summary" data-v="web3">
-    Smart contract and backend engineer. Building DappDrop, an on-chain rewards protocol (Sepolia, pre-launch: escrow, Merkle
+    Smart contract and backend engineer with 3 years of shipping production software. Building DappDrop, an on-chain rewards protocol (Sepolia, pre-launch: escrow, Merkle
     settlement, EIP-712 attestations) gated by Foundry unit and invariant tests; its invariant suite caught a high-severity fund drain before launch. Day job: building core parts of a
     diagnostics company's lab-operations platform in TypeScript, replacing manual hand-offs with tested automation.
   </p>
