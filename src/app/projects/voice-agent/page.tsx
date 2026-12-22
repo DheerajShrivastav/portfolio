@@ -1,23 +1,27 @@
 import type { Metadata } from "next";
-import { Bullets, CaseHeader, CaseStudyShell, Decision, Facts, Section, TalkCta } from "@/components/CaseStudy";
+import { Bullets, CaseHeader, CaseStudyShell, Decision, DiagramArrow, Facts, NextCase, Section, TalkCta } from "@/components/CaseStudy";
 
 // The 3-second version of the system: one headline, three boxes in a line, one branch to the doctor.
-function Box({ kicker, title, sub, strong = false }: { kicker: string; title: string; sub: string; strong?: boolean }) {
+// Wide screens draw it as a line; narrower ones stack it, with each box's title and note side by side while there is room.
+function Box({ title, sub, strong = false }: { title: string; sub: string; strong?: boolean }) {
   return (
-    <div className={`h-full border-2 px-4 py-4 ${strong ? "border-cobalt bg-cobalt text-white" : "border-ink bg-paper text-ink"}`}>
-      <p className={`text-[13px] font-medium uppercase tracking-[0.08em] ${strong ? "text-cobalt-soft" : "text-ink-3"}`}>{kicker}</p>
-      <p className="mt-1 text-[1.2rem] font-extrabold leading-tight tracking-[-0.02em]">{title}</p>
-      <p className={`mt-1 text-[15px] ${strong ? "text-cobalt-soft" : "text-ink-2"}`}>{sub}</p>
+    <div
+      className={`h-full border-2 px-4 py-4 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:items-baseline md:gap-x-6 xl:block ${
+        strong ? "border-cobalt bg-cobalt text-white" : "border-ink bg-paper text-ink"
+      }`}
+    >
+      <p className="text-lg font-extrabold leading-tight tracking-[-0.02em]">{title}</p>
+      <p className={`mt-1 md:mt-0 xl:mt-1.5 text-[15px] leading-snug [text-wrap:balance] ${strong ? "text-cobalt-soft" : "text-ink-2"}`}>{sub}</p>
     </div>
   );
 }
 
 function Wire({ label }: { label: string }) {
   return (
-    <div className="flex md:flex-col items-center justify-center gap-2 py-2 md:py-0 md:px-1 text-ink" aria-hidden="true">
-      <span className="text-[13px] font-medium text-ink-3 whitespace-nowrap">{label}</span>
-      <span className="text-2xl font-bold leading-none md:hidden">⇅</span>
-      <span className="hidden md:block text-2xl font-bold leading-none">⇄</span>
+    <div className="flex xl:flex-col items-center justify-center gap-x-3 gap-y-1 py-2 xl:py-0 xl:px-1 text-ink" aria-hidden="true">
+      <DiagramArrow dir="both-v" className="xl:hidden" />
+      <DiagramArrow dir="both-h" className="hidden xl:block" />
+      <span className="text-[15px] text-ink-3 whitespace-nowrap xl:order-first">{label}</span>
     </div>
   );
 }
@@ -33,19 +37,21 @@ function VoiceAgentDiagram() {
         dataset for each session and streams audio to and from Gemini Live, which turns speech into speech. Report drafts from the harness go to a
         doctor for approval.
       </p>
-      <div className="mt-6 md:mt-8 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-x-2" aria-hidden="true">
-        <Box kicker="Web or app" title="Patient, doctor" sub="Any language" />
+      <div className="mt-6 md:mt-8 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-x-3" aria-hidden="true">
+        <Box title="Patient, doctor" sub="Web or app, any language" />
         <Wire label="live audio" />
-        <Box kicker="TypeScript" title="Harness" sub="Rules + curated data" strong />
+        <Box title="Harness" sub="Rules + curated data, in TypeScript" strong />
         <Wire label="live audio" />
-        <Box kicker="Native audio" title="Gemini Live" sub="Speech to speech" />
+        <Box title="Gemini Live" sub="Native audio: speech to speech" />
 
-        <div className="md:col-start-3 flex items-center justify-center gap-2 py-2 text-ink">
-          <span className="text-2xl font-bold leading-none">↓</span>
-          <span className="text-[13px] font-medium text-ink-3"><span className="md:hidden">harness sends a </span>report draft</span>
+        <div className="xl:col-start-3 flex items-center justify-center gap-3 py-2 text-ink">
+          <DiagramArrow dir="down" />
+          <span className="text-[15px] text-ink-3">
+            <span className="xl:hidden">harness sends a </span>report draft
+          </span>
         </div>
-        <div className="md:col-start-3">
-          <Box kicker="Human check" title="Doctor approves" sub="Before it goes out" />
+        <div className="xl:col-start-3">
+          <Box title="Doctor approves" sub="A human check before it goes out" />
         </div>
       </div>
     </figure>
@@ -168,6 +174,8 @@ export default function VoiceAgentCaseStudy() {
           ]}
         />
       </Section>
+
+      <NextCase href="/projects/dappdrop" />
 
       <TalkCta />
     </CaseStudyShell>

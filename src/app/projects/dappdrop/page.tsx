@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Bullets, CaseHeader, CaseStudyShell, Decision, Facts, Finding, Screens, Section, TalkCta } from "@/components/CaseStudy";
+import { Bullets, CaseHeader, CaseStudyShell, Decision, DiagramArrow, Facts, Finding, NextCase, Screens, Section, TalkCta } from "@/components/CaseStudy";
 
 // The 3-second version: one headline, the four steps money goes through, then the parts that run them.
 const steps = [
   { no: "01", title: "Host locks rewards", sub: "Into escrow, before anyone starts" },
-  { no: "02", title: "Tasks are checked", sub: "The app verifies and signs (EIP-712)" },
+  { no: "02", title: "Tasks are checked", sub: "The app verifies and signs (EIP-\u2060712)" },
   { no: "03", title: "Winners list published", sub: "Merkle root + 24h dispute window" },
   { no: "04", title: "Winners claim", sub: "Paid straight from escrow" },
 ];
@@ -17,32 +17,34 @@ function DappDropDiagram() {
       </figcaption>
 
       <ol className="mt-6 md:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-6">
-        {steps.map((s, i) => (
-          <li key={s.no} className={`border-t-4 border-ink pt-3 `}>
+        {steps.map((s) => (
+          <li key={s.no} className="border-t-4 border-ink pt-3">
             <span className="block tabular text-[2.25rem] font-black leading-none tracking-[-0.05em] text-ink" aria-hidden="true">
               {s.no}
             </span>
-            <span className="mt-2 block text-[1.15rem] font-extrabold leading-tight tracking-[-0.01em] text-ink">{s.title}</span>
-            <span className="mt-1 block text-[15px] text-ink-2">{s.sub}</span>
+            <span className="mt-2 block text-lg font-extrabold leading-tight tracking-[-0.01em] text-ink">{s.title}</span>
+            <span className="mt-1 block text-[15px] text-ink-2 [text-wrap:balance]">{s.sub}</span>
           </li>
         ))}
       </ol>
 
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-y-2 md:gap-x-3 items-stretch">
+      <div className="mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-y-1 lg:gap-x-3 items-stretch">
         <div className="border-2 border-ink bg-paper px-4 py-4 text-ink">
-          <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-3">Off-chain</p>
-          <p className="mt-1 text-[1.1rem] font-extrabold leading-tight">Next.js app + workers</p>
-          <p className="mt-1 text-[15px] text-ink-2">Login, task checks, EIP-712 signer, subgraph, keeper, relayer (not live yet)</p>
+          <p className="text-lg font-extrabold leading-tight tracking-[-0.01em]">Off-chain</p>
+          <p className="mt-1.5 text-[15px] leading-snug [text-wrap:pretty] text-ink-2">
+            <span className="font-semibold text-ink">Next.js app + workers.</span> Login, task checks, EIP-712 signer, subgraph with RPC fallback, keeper, relayer (not live yet)
+          </p>
         </div>
-        <div className="flex md:flex-col items-center justify-center gap-2 py-1 md:py-0 md:px-1" aria-hidden="true">
-          <span className="text-[13px] font-medium text-ink-3 whitespace-nowrap">signatures</span>
-          <span className="text-2xl font-bold leading-none text-ink md:hidden">↓</span>
-          <span className="hidden md:block text-2xl font-bold leading-none text-ink">→</span>
+        <div className="flex lg:flex-col items-center justify-center gap-x-3 gap-y-1 py-2 lg:py-0 lg:px-1 text-ink" aria-hidden="true">
+          <DiagramArrow dir="down" className="lg:hidden" />
+          <DiagramArrow dir="right" className="hidden lg:block" />
+          <span className="text-[15px] text-ink-3 whitespace-nowrap lg:order-first">signatures</span>
         </div>
         <div className="border-2 border-cobalt bg-cobalt px-4 py-4 text-white">
-          <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-cobalt-soft">On-chain</p>
-          <p className="mt-1 text-[1.1rem] font-extrabold leading-tight">Web3Campaigns contract</p>
-          <p className="mt-1 text-[15px] text-cobalt-soft">Escrow and claims, plus NFT, reward and fee modules. Not upgradeable.</p>
+          <p className="text-lg font-extrabold leading-tight tracking-[-0.01em]">On-chain</p>
+          <p className="mt-1.5 text-[15px] leading-snug [text-wrap:pretty] text-cobalt-soft">
+            <span className="font-semibold text-white">Web3Campaigns contract.</span> Escrow and claims, plus NFT, reward and fee modules. Not upgradeable.
+          </p>
         </div>
       </div>
     </figure>
@@ -219,6 +221,8 @@ export default function DappDropCaseStudy() {
           switched on. No external audit has been done yet.
         </p>
       </Section>
+
+      <NextCase href="/projects/voice-agent" />
 
       <TalkCta />
     </CaseStudyShell>

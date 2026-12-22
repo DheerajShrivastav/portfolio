@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useKBar } from "kbar";
 import { RESUME_URL } from "@/content/site";
 import { ArrowUpRight, MenuIcon } from "@/components/icons";
@@ -18,10 +19,12 @@ export default function Header() {
     const { query } = useKBar();
     const menuButton = useRef<HTMLButtonElement>(null);
     const [current, setCurrent] = useState<string | null>(null);
+    // A case study is part of Work, so the Work link stays marked while one is open.
+    const inCaseStudy = usePathname()?.startsWith("/projects/") ?? false;
 
     // Mark the nav link for the section being read (home page only; other pages have none of these ids).
     useEffect(() => {
-        const sections = ["about", "work", "how-i-work", "experience", "skills", "contact"]
+        const sections = ["top", "work", "how-i-work", "experience", "skills", "contact"]
             .map((id) => document.getElementById(id))
             .filter((el): el is HTMLElement => el !== null);
         if (!sections.length) return;
@@ -61,7 +64,9 @@ export default function Header() {
                         <li key={link.name}>
                             <Link
                                 href={link.href}
-                                aria-current={link.href === `/#${current}` ? "location" : undefined}
+                                aria-current={
+                                    inCaseStudy && link.href === "/#work" ? "true" : link.href === `/#${current}` ? "location" : undefined
+                                }
                                 className="nav-link relative whitespace-nowrap text-[15px] text-ink no-underline"
                             >
                                 {link.name}
