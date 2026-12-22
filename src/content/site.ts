@@ -31,7 +31,8 @@ export interface WorkItem {
     links: WorkLink[];
 }
 
-export const work: WorkItem[] = [
+// Kept sorted by `no` below, so the order on the page is the numbering: work, the voice agent, own product, open source, then earlier builds.
+const workItems: WorkItem[] = [
     {
         no: "01",
         slug: "lab-operations",
@@ -48,7 +49,7 @@ export const work: WorkItem[] = [
         links: [],
     },
     {
-        no: "02",
+        no: "03",
         slug: "dappdrop",
         name: "DappDrop",
         headline: "Sybil-resistant on-chain rewards protocol",
@@ -67,7 +68,7 @@ export const work: WorkItem[] = [
         ],
     },
     {
-        no: "03",
+        no: "04",
         slug: "jam-nodes",
         name: "jam-nodes",
         headline: "Open-source workflow-automation framework (wespreadjam, 200+ stars)",
@@ -84,7 +85,7 @@ export const work: WorkItem[] = [
         links: [{ label: "Repository", href: "https://github.com/wespreadjam/jam-nodes" }],
     },
     {
-        no: "04",
+        no: "02",
         slug: "voice-agent",
         name: "Real-time voice agent",
         headline: "In production for patients and doctors; 65% less manual physician work",
@@ -99,7 +100,7 @@ export const work: WorkItem[] = [
         links: [],
     },
     {
-        no: "05",
+        no: "06",
         slug: "aws-deploy-ai",
         name: "AWS Deploy AI",
         headline: "Natural-language AWS deployments",
@@ -113,12 +114,12 @@ export const work: WorkItem[] = [
         links: [{ label: "Code", href: "https://github.com/DheerajShrivastav/aws-deploy-ai" }],
     },
     {
-        no: "06",
+        no: "05",
         slug: "latch",
         name: "Latch",
-        headline: "Real-time multiplayer browser game",
-        context: "Hackathon · team of 4",
-        description: "A team game where players explore, chat, and fight in shared scenes. My part was the real-time multiplayer layer.",
+        headline: "Real-time multiplayer browser game; won Shapecraft (Shape L2 × Alchemy)",
+        context: "Hackathon winner · Shapecraft by Shape L2 × Alchemy · team of 4",
+        description: "Won the Shapecraft hackathon by Shape L2 and Alchemy. A team game where players explore, chat, and fight in shared scenes. My part was the real-time multiplayer layer.",
         challenge: "Keeping player movement, combat, and health consistent across every connected browser in real time.",
         solution:
             "Clients emit movement at fixed intervals over Socket.io; the server resolves attacks, tracks health, and broadcasts animation state to the scene.",
@@ -144,6 +145,15 @@ export const work: WorkItem[] = [
     },
 ];
 
+export const work: WorkItem[] = [...workItems].sort((a, b) => a.no.localeCompare(b.no));
+
+// Third-party recognition, each one checkable. Shown as one strip under the hero and as one line on the résumé.
+export const recognition: { title: string; detail: string; href?: string }[] = [
+    { title: "Humanity Protocol developer grant", detail: "Awarded to build DappDrop", href: "/projects/dappdrop" },
+    { title: "Hackathon winner: Shapecraft", detail: "Shape L2 × Alchemy, with Latch", href: "/#work-05" },
+    { title: "Ethereum.org writers' cohort", detail: "Member" },
+];
+
 export interface Role {
     role: string;
     company: string;
@@ -165,7 +175,6 @@ export const experience: Role[] = [
             "Built the notification system on my own: event-driven email and WhatsApp updates to doctors, hospitals and field staff, with signed delivery webhooks, retries with backoff and no duplicate sends (87 tests).",
             "Built an LLM-assisted order parser that turns hospitals' free-text WhatsApp orders into a pre-filled case form; the model only copies text, and code verifies every value and never guesses.",
             "Led the clinician's review workspace and the partner-lab portal: every report needs clinician approval, and labs acknowledge samples and upload reports themselves.",
-            "Built internal AI agents that give staff on-demand guidance at each step, instead of waiting on a senior.",
             "Co-built a real-time voice agent patients and doctors use daily; strict guardrails over a curated dataset cut manual physician intervention by 65%.",
         ],
         stack: ["TypeScript", "Next.js", "PostgreSQL", "Prisma", "Jest", "Azure", "Gemini Live"],

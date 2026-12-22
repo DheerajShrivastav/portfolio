@@ -2,7 +2,7 @@
 # Renders resume/resume.html to PDF with headless Chrome, once per variant.
 #   ./resume/build.sh                   -> public/resume/*.pdf (no phone, served on the site)
 #   PHONE="+91 ..." ./resume/build.sh   -> also resume/out/*.pdf (with phone, for applications; gitignored)
-# Variants: ai (default; AI agents + backend first) and web3 (smart contracts first). Same facts, different order.
+# Variants: ai (default), agents (AI-agent roles) and web3 (smart contracts first). Same facts, different emphasis and order.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -15,11 +15,17 @@ render() {
   echo "wrote $2"
 }
 
-name() { [[ "$1" == "ai" ]] && echo "Dheeraj-Shrivastav-Resume.pdf" || echo "Dheeraj-Shrivastav-Resume-Web3.pdf"; }
+name() {
+  case "$1" in
+    ai) echo "Dheeraj-Shrivastav-Resume.pdf" ;;
+    agents) echo "Dheeraj-Shrivastav-Resume-Agents.pdf" ;;
+    *) echo "Dheeraj-Shrivastav-Resume-Web3.pdf" ;;
+  esac
+}
 
 mkdir -p "$ROOT/public/resume"
 [[ -n "${PHONE:-}" ]] && mkdir -p "$ROOT/resume/out"
-for v in ai web3; do
+for v in ai agents web3; do
   render "$SRC?variant=$v" "$ROOT/public/resume/$(name $v)"
   if [[ -n "${PHONE:-}" ]]; then
     q=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$PHONE")

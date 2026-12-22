@@ -57,7 +57,7 @@ const description =
   "How we built a real-time voice AI agent for patients and doctors on Gemini Live: native speech-to-speech with no separate STT/TTS hops, strict guardrails over a curated dataset, live language switching, and a token-efficient harness.";
 
 // Page-level openGraph replaces the inherited one, so the site share card is named explicitly.
-const shareImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "Dheeraj Shrivastav, Software Engineer" };
+const shareImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "Dheeraj Shrivastav, Product Engineer" };
 
 export const metadata: Metadata = {
   title,
@@ -81,7 +81,7 @@ export default function VoiceAgentCaseStudy() {
   return (
     <CaseStudyShell>
       <CaseHeader
-        no="04"
+        no="02"
         title="A voice AI agent that patients and doctors can talk to in real time"
         intro="A voice agent that holds live conversations with patients and doctors and helps with their daily workflow: it runs patient self-assessments, answers questions from a curated dataset, and drafts personalized reports that doctors approve. The code is private, so this page explains the design decisions instead."
       />

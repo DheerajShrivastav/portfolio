@@ -12,11 +12,11 @@ const grotesk = Schibsted_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dheerajshrivastav.me"),
-  title: "Dheeraj Shrivastav | Software Engineer: Workflow Automation & Backend",
-  description: "Software engineer who ships software people use and owns it, from first spec to production. Learns how the work actually happens, replaces manual hand-offs with tested code, and uses AI only where it's needed. Builds core parts of a diagnostics company's lab-operations platform; founder of DappDrop. TypeScript, Next.js, PostgreSQL.",
-  keywords: ["Software Engineer", "Backend Engineer", "Full-Stack Engineer", "Workflow Automation", "Process Automation", "Forward Deployed Engineer", "Internal Tools", "LLM", "Next.js", "Node.js", "PostgreSQL", "Dheeraj Shrivastav"],
+  title: "Dheeraj Shrivastav | Product Engineer: AI, Automation & Backend",
+  description: "Product engineer who ships software people use and owns it, from first spec to production. Learns how the work actually happens, replaces manual hand-offs with tested code, and uses AI only where it's needed. Builds core parts of a diagnostics company's lab-operations platform; founder of DappDrop. TypeScript, Next.js, PostgreSQL.",
+  keywords: ["Product Engineer", "Software Engineer", "AI Agents", "Voice Agents", "Backend Engineer", "Full-Stack Engineer", "Workflow Automation", "Process Automation", "Forward Deployed Engineer", "Internal Tools", "LLM", "Next.js", "Node.js", "PostgreSQL", "Dheeraj Shrivastav"],
   openGraph: {
-    title: "Dheeraj Shrivastav | Software Engineer: Workflow Automation & Backend",
+    title: "Dheeraj Shrivastav | Product Engineer: AI, Automation & Backend",
     description: "I ship software people use, and I own it: from first spec to production, and after launch.",
     url: "https://dheerajshrivastav.me",
     siteName: "Dheeraj Shrivastav",

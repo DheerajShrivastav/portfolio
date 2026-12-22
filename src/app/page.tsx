@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Recognition from "@/components/Recognition";
 import Work from "@/components/Work";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
@@ -16,7 +17,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Dheeraj Shrivastav",
-  jobTitle: "Software Engineer",
+  jobTitle: "Product Engineer",
   url: "https://dheerajshrivastav.me",
   address: { "@type": "PostalAddress", addressRegion: "Maharashtra", addressCountry: "IN" },
   knowsAbout: ["Product engineering", "AI agents", "Voice agents", "Backend engineering", "Node.js", "TypeScript", "PostgreSQL", "Solidity", "Smart contracts"],
@@ -37,6 +38,7 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
+        <Recognition />
         <Work />
         <About />
         <Experience />
