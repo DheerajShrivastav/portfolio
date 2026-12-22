@@ -54,7 +54,7 @@ const description =
   "How I designed a Sybil-resistant on-chain rewards protocol: escrow and Merkle settlement, EIP-712 attestations, fitting under EIP-170, and the fund-drain bug an invariant test caught before launch.";
 
 // Page-level openGraph replaces the inherited one, so the site share card is named explicitly.
-const shareImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "Dheeraj Shrivastav, Software Engineer" };
+const shareImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "Dheeraj Shrivastav, Product Engineer" };
 
 export const metadata: Metadata = {
   title,
@@ -81,7 +81,7 @@ export default function DappDropCaseStudy() {
   return (
     <CaseStudyShell>
       <CaseHeader
-        no="02"
+        no="03"
         title="DappDrop: on-chain rewards held in escrow and settled by Merkle proof"
         intro="Projects run reward campaigns, participants complete verified tasks, and escrowed ERC-20, ERC-721 and ERC-1155 rewards settle on-chain after the campaign ends. This page covers the decisions that shaped it and the bugs the test suite caught."
         links={[

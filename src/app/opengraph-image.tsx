@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Dheeraj Shrivastav, Software Engineer: I ship software people use, and I own it.";
+export const alt = "Dheeraj Shrivastav, Product Engineer: I ship software people use, and I own it.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -18,8 +18,8 @@ export default async function OpengraphImage() {
 
   const rows = [
     ["01", "Lab operations platform"],
-    ["02", "DappDrop"],
-    ["03", "jam-nodes"],
+    ["02", "Voice agent"],
+    ["03", "DappDrop"],
   ];
 
   return new ImageResponse(
@@ -52,7 +52,7 @@ export default async function OpengraphImage() {
             </div>
           ))}
           <div style={{ display: "flex", marginTop: "auto", fontSize: 22, fontWeight: 500, color: "#3d3d3a" }}>
-            Software Engineer · workflow automation and backend
+            Product Engineer · AI, automation and backend
           </div>
         </div>
       </div>
