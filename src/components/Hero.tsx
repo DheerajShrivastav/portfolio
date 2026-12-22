@@ -16,7 +16,7 @@ const indexed = work.slice(0, 3).map((item) => ({
 
 export default function Hero() {
     return (
-        <section id="about" className="max-w-page mx-auto px-5 md:px-12 pt-6 md:pt-8 pb-16 lg:pb-12">
+        <section id="top" className="max-w-page mx-auto px-5 md:px-12 pt-6 md:pt-8 pb-16 lg:pb-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-6 gap-y-10 lg:min-h-[calc(100svh-72px-5rem)]">
                 {/* The cobalt field: the claim and the two actions */}
                 <div className="on-cobalt lg:col-span-7 xl:col-span-8 bg-cobalt text-white px-6 py-10 md:px-12 md:py-14 lg:py-10 flex flex-col justify-between gap-12 lg:gap-8">

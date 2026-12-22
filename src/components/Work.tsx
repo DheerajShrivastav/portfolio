@@ -115,7 +115,15 @@ export default function Work() {
                             <div>
                                 <p className="text-lg font-bold leading-tight text-ink">
                                     {item.name}
-                                    <span className="ml-3 text-[15px] font-medium text-ink-3">{item.context}</span>
+                                    <span className="ml-3 text-[15px] font-medium text-ink-3">
+                                        {item.award && (
+                                            <>
+                                                <span className="font-bold text-ink">{item.award}</span>
+                                                {" · "}
+                                            </>
+                                        )}
+                                        {item.context}
+                                    </span>
                                 </p>
                                 <p className="mt-1.5 max-w-[65ch] text-[15px] leading-relaxed text-ink-2">{item.description}</p>
                                 <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px]">

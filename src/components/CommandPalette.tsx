@@ -14,7 +14,7 @@ import { ReactNode } from "react";
 const go = (href: string) => () => (window.location.href = href);
 
 const actions = [
-    { id: "about", name: "Go to the top", shortcut: ["g", "a"], keywords: "about home intro", perform: go("/#about") },
+    { id: "about", name: "Go to the top", shortcut: ["g", "a"], keywords: "about home intro", perform: go("/#top") },
     { id: "work", name: "Go to Work", shortcut: ["g", "w"], keywords: "projects work portfolio", perform: go("/#work") },
     { id: "voice", name: "Case study: real-time voice agent", shortcut: ["g", "v"], keywords: "voice agent gemini case study", perform: go("/projects/voice-agent") },
     { id: "dappdrop", name: "Case study: DappDrop", shortcut: ["g", "d"], keywords: "dappdrop protocol solidity case study", perform: go("/projects/dappdrop") },

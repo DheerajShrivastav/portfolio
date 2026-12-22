@@ -22,6 +22,8 @@ export interface WorkItem {
     name: string;
     headline: string;
     context: string;
+    /** Third-party result, set in ink ahead of the grey context so it is not lost in it */
+    award?: string;
     description: string;
     challenge?: string;
     solution?: string;
@@ -40,7 +42,7 @@ const workItems: WorkItem[] = [
         headline: "One flow from a hospital's order to a clinician-approved report",
         context: "At work · team platform · in production · private code",
         description:
-            "The internal platform a diagnostics company runs on, tracking every case from test request to released report. I led the report pipeline, the clinician's review workspace and the partner-lab portal, and built the notification system and the order parser on my own.",
+            "The internal platform a diagnostics company runs on, tracking every case from test request to released report. I led the report pipeline, the clinician's review workspace and the partner-lab portal. On my own I built the order parser and the notification system: email and WhatsApp updates with signed delivery webhooks, retries with backoff and no duplicate sends (87 tests).",
         challenge:
             "Reports moved between two applications through about three manual hand-offs, updates to doctors went out by hand, and hospital orders arrived as messy WhatsApp text that staff retyped field by field.",
         solution:
@@ -118,8 +120,9 @@ const workItems: WorkItem[] = [
         slug: "latch",
         name: "Latch",
         headline: "Real-time multiplayer browser game; won Shapecraft (Shape L2 × Alchemy)",
-        context: "Hackathon winner · Shapecraft by Shape L2 × Alchemy · team of 4",
-        description: "Won the Shapecraft hackathon by Shape L2 and Alchemy. A team game where players explore, chat, and fight in shared scenes. My part was the real-time multiplayer layer.",
+        context: "Shape L2 × Alchemy · team of 4",
+        award: "Won the Shapecraft hackathon",
+        description: "A team game where players explore, chat, and fight in shared scenes. My part was the real-time multiplayer layer.",
         challenge: "Keeping player movement, combat, and health consistent across every connected browser in real time.",
         solution:
             "Clients emit movement at fixed intervals over Socket.io; the server resolves attacks, tracks health, and broadcasts animation state to the scene.",
@@ -159,7 +162,9 @@ export interface Role {
     company: string;
     period: string;
     summary: string;
-    highlights: string[];
+    /** Work entries (by number) that already tell this role's story; shown as links instead of repeated bullets */
+    work?: string[];
+    highlights?: string[];
     stack: string[];
     current?: boolean;
 }
@@ -170,13 +175,7 @@ export const experience: Role[] = [
         company: "Seragen Biotherapeutics",
         period: "Jun 2026 – Present",
         summary: "I build core parts of the lab-operations platform a diagnostics company runs on, from a hospital's test order to a clinician-approved report. I learn how each team actually works, replace manual hand-offs with tested automation, and use AI only where a step needs language understanding.",
-        highlights: [
-            "Led the report pipeline that folded a second application into the platform: lab uploads go to the report engine and back automatically, removing about three manual hand-offs per report.",
-            "Built the notification system on my own: event-driven email and WhatsApp updates to doctors, hospitals and field staff, with signed delivery webhooks, retries with backoff and no duplicate sends (87 tests).",
-            "Built an LLM-assisted order parser that turns hospitals' free-text WhatsApp orders into a pre-filled case form; the model only copies text, and code verifies every value and never guesses.",
-            "Led the clinician's review workspace and the partner-lab portal: every report needs clinician approval, and labs acknowledge samples and upload reports themselves.",
-            "Co-built a real-time voice agent patients and doctors use daily; strict guardrails over a curated dataset cut manual physician intervention by 65%.",
-        ],
+        work: ["01", "02"],
         stack: ["TypeScript", "Next.js", "PostgreSQL", "Prisma", "Jest", "Azure", "Gemini Live"],
         current: true,
     },
@@ -185,12 +184,7 @@ export const experience: Role[] = [
         company: "DappDrop",
         period: "Jul 2025 – Present",
         summary: "My own product: a Sybil-resistant on-chain rewards protocol, pre-launch on Sepolia testnet and backed by a developer grant from Humanity Protocol.",
-        highlights: [
-            "Received a developer grant from Humanity Protocol to build DappDrop.",
-            "Designed the protocol and security model: escrowed ERC-20/721/1155 rewards that settle by Merkle proof after participants complete verified tasks.",
-            "AI coding agents write much of the code to my specs, behind a gate I set up: 240 unit + 26 invariant Foundry tests plus Slither and Aderyn. An invariant caught a cross-campaign fund-drain bug before launch.",
-            "Built the off-chain path: EIP-712 signer, SIWE auth, a The Graph subgraph with RPC fallback, a keeper and a gasless relayer.",
-        ],
+        work: ["03"],
         stack: ["Solidity", "Foundry", "EIP-712", "Merkle proofs", "Next.js", "PostgreSQL", "The Graph"],
     },
     {

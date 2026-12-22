@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Contact";
-import { ArrowLeft, ArrowUpRight } from "@/components/icons";
-import { CALL_URL, EMAIL } from "@/content/site";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/icons";
+import { CALL_URL, EMAIL, work } from "@/content/site";
 import FlowDraw from "@/components/FlowDraw";
 
 // Building blocks for the /projects/* case studies, in the same Swiss poster system as the home page.
@@ -81,11 +81,12 @@ export function Facts({ items }: { items: { label: string; value: string }[] }) 
     );
 }
 
+// Text keeps its reading measure; a diagram (a direct <figure> child) gets the full column so its boxes have room.
 export function Section({ title, children }: { title: string; children: ReactNode }) {
     return (
         <section className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-5 py-12 md:py-16 border-b border-ink">
             <h2 className="md:col-span-2 text-xl font-extrabold tracking-[-0.02em] leading-tight">{title}</h2>
-            <div className="md:col-span-10 lg:col-span-9 md:col-start-3 space-y-5 text-[17px] leading-relaxed text-ink-2 max-w-[68ch]">
+            <div className="md:col-span-10 lg:col-span-9 md:col-start-3 space-y-5 text-[17px] leading-relaxed text-ink-2 [&>*:not(figure)]:max-w-[68ch]">
                 {children}
             </div>
         </section>
@@ -152,6 +153,31 @@ export function Screens({ items }: { items: { src: string; alt: string; caption:
     );
 }
 
+// Drawn connectors for the case-study diagrams: 2px strokes to match the box borders, square ends like the icon set.
+const arrowPaths = {
+    right: "M3 8h33M30 2l6 6-6 6",
+    "both-h": "M5 8h30M10 3 5 8l5 5M30 3l5 5-5 5",
+    down: "M8 3v25M2 22l6 6 6-6",
+    "both-v": "M8 5v22M3 10l5-5 5 5M3 22l5 5 5-5",
+} as const;
+
+export function DiagramArrow({ dir, className = "" }: { dir: keyof typeof arrowPaths; className?: string }) {
+    const vertical = dir === "down" || dir === "both-v";
+    return (
+        <svg
+            className={`shrink-0 ${vertical ? "w-4 h-8" : "w-10 h-4"} ${className}`}
+            viewBox={vertical ? "0 0 16 32" : "0 0 40 16"}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="square"
+            aria-hidden="true"
+        >
+            <path d={arrowPaths[dir]} />
+        </svg>
+    );
+}
+
 export interface FlowNode {
     label: string;
     note?: string;
@@ -179,6 +205,33 @@ export function Flow({ nodes, caption }: { nodes: FlowNode[]; caption: string })
             <FlowDraw>{render(nodes, 0)}</FlowDraw>
             <figcaption className="mt-6 pt-4 border-t border-ink/20 text-[15px] text-ink-3">{caption}</figcaption>
         </figure>
+    );
+}
+
+export function NextCase({ href }: { href: string }) {
+    const next = work.find((w) => w.caseStudy === href);
+    if (!next) return null;
+    return (
+        <section aria-labelledby="next-case" className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-5 pt-12 md:pt-16">
+            <h2 id="next-case" className="md:col-span-2 text-xl font-extrabold tracking-[-0.02em] leading-tight">
+                Read next
+            </h2>
+            <div className="md:col-span-10 lg:col-span-9 md:col-start-3 border-y-2 border-ink">
+                <Link
+                    href={href}
+                    className="index-row group relative isolate grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-5 md:gap-x-8 py-6 md:py-8 px-4 text-ink no-underline hover:text-white focus-visible:text-white focus-visible:outline-white focus-visible:-outline-offset-4"
+                >
+                    <span className="tabular text-display-lg font-black">{next.no}</span>
+                    <span>
+                        <span className="block text-display-md font-extrabold">{next.name}</span>
+                        <span className="block mt-2 text-lg text-ink-2 transition-colors group-hover:text-cobalt-soft group-focus-visible:text-cobalt-soft">
+                            {next.headline}
+                        </span>
+                    </span>
+                    <ArrowRight className="w-6 h-6 transition-transform group-hover:translate-x-1 group-focus-visible:translate-x-1" />
+                </Link>
+            </div>
+        </section>
     );
 }
 
