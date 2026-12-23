@@ -156,7 +156,7 @@ export default function VoiceAgentCaseStudy() {
         <Bullets
           items={[
             "In production, used by patients and doctors as part of their daily workflow.",
-            "Manual physician intervention on patient self-assessments down 65%.",
+            "Manual physician intervention down 65%.",
             "Live conversation without separate speech-to-text and text-to-speech hops, with a natural-sounding voice, in any language the model supports.",
           ]}
         />
