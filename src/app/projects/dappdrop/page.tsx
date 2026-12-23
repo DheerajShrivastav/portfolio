@@ -1,51 +1,63 @@
 import type { Metadata } from "next";
-import { Bullets, CaseHeader, CaseStudyShell, Decision, DiagramArrow, Facts, Finding, NextCase, Screens, Section, TalkCta } from "@/components/CaseStudy";
+import { Bullets, CaseHeader, CaseStudyShell, Decision, DiagramBox, Facts, Finding, NextCase, Screens, Section, StackedConnector, TalkCta } from "@/components/CaseStudy";
 
-// The 3-second version: one headline, the four steps money goes through, then the parts that run them.
+// The 3-second version: one headline, the four steps money goes through and where each one runs, then the two parts that run them.
 const steps = [
-  { no: "01", title: "Host locks rewards", sub: "Into escrow, before anyone starts" },
-  { no: "02", title: "Tasks are checked", sub: "The app verifies and signs (EIP-\u2060712)" },
-  { no: "03", title: "Winners list published", sub: "Merkle root + 24h dispute window" },
-  { no: "04", title: "Winners claim", sub: "Paid straight from escrow" },
+  { no: "01", title: "Host locks rewards", sub: "Into escrow, before anyone starts", lane: "On-chain" },
+  { no: "02", title: "Tasks are checked", sub: "The app verifies and signs (EIP-\u2060712)", lane: "Off-chain" },
+  { no: "03", title: "Winners list published", sub: "Merkle root + 24h dispute window", lane: "On-chain" },
+  { no: "04", title: "Winners claim", sub: "Paid straight from escrow", lane: "On-chain" },
 ];
+
+// At lg the notes start on the second step's left edge: a quarter of the box, less its padding, border and column gap.
+const partCols = "md:grid-cols-[9.5rem_minmax(0,1fr)] lg:grid-cols-[calc(25%-29px)_minmax(0,1fr)]";
 
 function DappDropDiagram() {
   return (
     <figure className="border-2 border-ink p-5 md:p-8" aria-labelledby="dappdrop-diagram-caption">
       <figcaption id="dappdrop-diagram-caption" className="text-ink text-xl md:text-2xl font-extrabold leading-snug tracking-[-0.01em] max-w-[34ch] [text-wrap:balance]">
-        Rewards are locked first. Only a published list can claim them.
+        Rewards are locked first. Only winners on the published list can claim them.
       </figcaption>
 
       <ol className="mt-6 md:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-6">
         {steps.map((s) => (
-          <li key={s.no} className="border-t-4 border-ink pt-3">
-            <span className="block tabular text-[2.25rem] font-black leading-none tracking-[-0.05em] text-ink" aria-hidden="true">
+          <li key={s.no} className="flex flex-col border-t-4 border-ink pt-3">
+            <span className="tabular text-[2.25rem] font-black leading-none tracking-[-0.05em] text-ink" aria-hidden="true">
               {s.no}
             </span>
-            <span className="mt-2 block text-lg font-extrabold leading-tight tracking-[-0.01em] text-ink">{s.title}</span>
-            <span className="mt-1 block text-[15px] text-ink-2 [text-wrap:balance]">{s.sub}</span>
+            <span className="mt-2 text-lg font-extrabold leading-tight tracking-[-0.01em] text-ink">{s.title}</span>
+            <span className="mt-1 text-[15px] leading-snug text-ink-2 [text-wrap:balance]">{s.sub}</span>
+            {/* Pushed to the foot of the cell, so the lanes line up across a row */}
+            <span className="mt-auto pt-3">
+              <span className="block border-t border-ink/20 pt-2 text-[15px] leading-snug font-medium text-ink-3">{s.lane}</span>
+            </span>
           </li>
         ))}
       </ol>
 
-      <div className="mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-y-1 lg:gap-x-3 items-stretch">
-        <div className="border-2 border-ink bg-paper px-4 py-4 text-ink">
-          <p className="text-lg font-extrabold leading-tight tracking-[-0.01em]">Off-chain</p>
-          <p className="mt-1.5 text-[15px] leading-snug [text-wrap:pretty] text-ink-2">
-            <span className="font-semibold text-ink">Next.js app + workers.</span> Login, task checks, EIP-712 signer, subgraph with RPC fallback, keeper, relayer (not live yet)
-          </p>
-        </div>
-        <div className="flex lg:flex-col items-center justify-center gap-x-3 gap-y-1 py-2 lg:py-0 lg:px-1 text-ink" aria-hidden="true">
-          <DiagramArrow dir="down" className="lg:hidden" />
-          <DiagramArrow dir="right" className="hidden lg:block" />
-          <span className="text-[15px] text-ink-3 whitespace-nowrap lg:order-first">signatures</span>
-        </div>
-        <div className="border-2 border-cobalt bg-cobalt px-4 py-4 text-white">
-          <p className="text-lg font-extrabold leading-tight tracking-[-0.01em]">On-chain</p>
-          <p className="mt-1.5 text-[15px] leading-snug [text-wrap:pretty] text-cobalt-soft">
-            <span className="font-semibold text-white">Web3Campaigns contract.</span> Escrow and claims, plus NFT, reward and fee modules. Not upgradeable.
-          </p>
-        </div>
+      <div className="mt-8 md:mt-10">
+        <DiagramBox
+          title="Off-chain"
+          cols={partCols}
+          note={
+            <>
+              <span className="font-semibold text-ink">Next.js app + workers.</span> Login, task checks, EIP-712 signer, subgraph with RPC fallback, keeper,{" "}
+              <span className="whitespace-nowrap">relayer (not live yet)</span>
+            </>
+          }
+        />
+        <StackedConnector label="signatures" />
+        <p className="sr-only">The off-chain app signs completed tasks, and the on-chain contract checks those signatures.</p>
+        <DiagramBox
+          title="On-chain"
+          core
+          cols={partCols}
+          note={
+            <>
+              <span className="font-semibold text-white">Web3Campaigns contract.</span> Escrow and claims, plus NFT, reward and fee modules. Not upgradeable.
+            </>
+          }
+        />
       </div>
     </figure>
   );

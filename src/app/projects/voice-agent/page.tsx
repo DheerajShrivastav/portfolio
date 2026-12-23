@@ -1,27 +1,61 @@
 import type { Metadata } from "next";
-import { Bullets, CaseHeader, CaseStudyShell, Decision, DiagramArrow, Facts, NextCase, Section, TalkCta } from "@/components/CaseStudy";
+import { Bullets, CaseHeader, CaseStudyShell, Connector, Decision, DiagramBox, Facts, NextCase, Section, StackedConnector, TalkCta } from "@/components/CaseStudy";
 
-// The 3-second version of the system: one headline, three boxes in a line, one branch to the doctor.
-// Wide screens draw it as a line; narrower ones stack it, with each box's title and note side by side while there is room.
-function Box({ title, sub, strong = false }: { title: string; sub: string; strong?: boolean }) {
+// The 3-second version of the system: one headline, the harness between people and model, one branch to the doctor.
+const parts = {
+  people: { title: "Patient, doctor", note: "Web or app, any supported language" },
+  harness: { title: "Harness", note: "Rules + curated data, in TypeScript" },
+  model: { title: "Gemini Live", note: "Native audio: speech to speech" },
+  doctor: { title: "Doctor approves", note: "A human check before it goes out" },
+};
+
+const linkLabel = "text-[15px] text-ink-3 whitespace-nowrap";
+
+// From xl up: one line, with the doctor's branch dropping from the middle of the harness.
+function WideDiagram() {
+  const liveAudio = (
+    <div className="grid grid-rows-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+      <span className={`${linkLabel} self-end justify-self-center`}>live audio</span>
+      <Connector axis="x" both />
+    </div>
+  );
   return (
-    <div
-      className={`h-full border-2 px-4 py-4 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:items-baseline md:gap-x-6 xl:block ${
-        strong ? "border-cobalt bg-cobalt text-white" : "border-ink bg-paper text-ink"
-      }`}
-    >
-      <p className="text-lg font-extrabold leading-tight tracking-[-0.02em]">{title}</p>
-      <p className={`mt-1 md:mt-0 xl:mt-1.5 text-[15px] leading-snug [text-wrap:balance] ${strong ? "text-cobalt-soft" : "text-ink-2"}`}>{sub}</p>
+    <div className="hidden xl:grid grid-cols-[minmax(0,1fr)_6.5rem_minmax(0,1fr)_6.5rem_minmax(0,1fr)]">
+      <DiagramBox {...parts.people} />
+      {liveAudio}
+      <DiagramBox {...parts.harness} core />
+      {liveAudio}
+      <DiagramBox {...parts.model} />
+      <div className="col-start-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center h-12">
+        <Connector axis="y" className="col-start-2 h-full" />
+        <span className={`${linkLabel} pl-2.5`}>report draft</span>
+      </div>
+      <DiagramBox {...parts.doctor} className="col-start-3" />
     </div>
   );
 }
 
-function Wire({ label }: { label: string }) {
+// Below xl: a tree. Both of the harness's links hang from one spine, so the doctor never reads as the model's output.
+// Each tick sits on its box's title line and the spine stops at the last one. The branches' title column is one gutter
+// narrower, which keeps every note on the same left edge.
+function Branch({ part, label, both }: { part: { title: string; note: string }; label: string; both?: boolean }) {
   return (
-    <div className="flex xl:flex-col items-center justify-center gap-x-3 gap-y-1 py-2 xl:py-0 xl:px-1 text-ink" aria-hidden="true">
-      <DiagramArrow dir="both-v" className="xl:hidden" />
-      <DiagramArrow dir="both-h" className="hidden xl:block" />
-      <span className="text-[15px] text-ink-3 whitespace-nowrap xl:order-first">{label}</span>
+    <div className="relative grid grid-cols-[3.5rem_minmax(0,1fr)] grid-rows-[3rem_auto] before:absolute before:inset-y-0 before:left-[27px] before:w-0.5 before:bg-ink last:before:bottom-auto last:before:h-[78px]">
+      <span className={`${linkLabel} col-start-2 self-center`}>{label}</span>
+      <Connector axis="x" both={both} className="self-start mt-[22px] ml-[29px]" />
+      <DiagramBox {...part} cols="md:grid-cols-[9.5rem_minmax(0,1fr)]" />
+    </div>
+  );
+}
+
+function TreeDiagram() {
+  return (
+    <div className="xl:hidden">
+      <DiagramBox {...parts.people} cols="md:grid-cols-[13rem_minmax(0,1fr)]" />
+      <StackedConnector label="live audio" both />
+      <DiagramBox {...parts.harness} core cols="md:grid-cols-[13rem_minmax(0,1fr)]" />
+      <Branch part={parts.model} label="live audio" both />
+      <Branch part={parts.doctor} label="report draft" />
     </div>
   );
 }
@@ -33,26 +67,13 @@ function VoiceAgentDiagram() {
         One model listens and speaks. The harness sets the rules. A doctor approves the reports.
       </figcaption>
       <p className="sr-only">
-        A patient or doctor talks to the harness over live audio. The harness, written in Node.js and TypeScript, sets strict rules and a curated
-        dataset for each session and streams audio to and from Gemini Live, which turns speech into speech. Report drafts from the harness go to a
-        doctor for approval.
+        A patient or doctor talks to the harness over live audio, on the web or in the app, in any supported language. The harness, written in
+        TypeScript, sets the rules and a curated dataset, and streams live audio to and from Gemini Live, which works speech to speech with native
+        audio. The harness sends each report draft to a doctor, who approves it before it goes out.
       </p>
-      <div className="mt-6 md:mt-8 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-x-3" aria-hidden="true">
-        <Box title="Patient, doctor" sub="Web or app, any language" />
-        <Wire label="live audio" />
-        <Box title="Harness" sub="Rules + curated data, in TypeScript" strong />
-        <Wire label="live audio" />
-        <Box title="Gemini Live" sub="Native audio: speech to speech" />
-
-        <div className="xl:col-start-3 flex items-center justify-center gap-3 py-2 text-ink">
-          <DiagramArrow dir="down" />
-          <span className="text-[15px] text-ink-3">
-            <span className="xl:hidden">harness sends a </span>report draft
-          </span>
-        </div>
-        <div className="xl:col-start-3">
-          <Box title="Doctor approves" sub="A human check before it goes out" />
-        </div>
+      <div className="mt-6 md:mt-8" aria-hidden="true">
+        <WideDiagram />
+        <TreeDiagram />
       </div>
     </figure>
   );
