@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bullets, CaseHeader, CaseStudyShell, Decision, DiagramBox, Facts, Finding, NextCase, Screens, Section, StackedConnector, TalkCta } from "@/components/CaseStudy";
+import { WEB3_RESUME_URL } from "@/content/site";
 
 // The 3-second version: one headline, the four steps money goes through and where each one runs, then the two parts that run them.
 const steps = [
@@ -103,6 +104,7 @@ export default function DappDropCaseStudy() {
           { label: "Contracts repo", href: CONTRACTS },
           { label: "App repo", href: APP_REPO },
           { label: "Security findings log", href: FINDINGS },
+          { label: "Web3 resume (PDF)", href: WEB3_RESUME_URL },
         ]}
       />
 

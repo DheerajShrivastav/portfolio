@@ -4,6 +4,7 @@
 export const EMAIL = "dheerajshrivastav08@gmail.com";
 export const CALL_URL = "https://cal.com/dheeraj-shrivastav/30min";
 export const RESUME_URL = "/resume/Dheeraj-Shrivastav-Resume.pdf";
+export const WEB3_RESUME_URL = "/resume/Dheeraj-Shrivastav-Resume-Web3.pdf";
 
 export const profiles = [
     { label: "GitHub", href: "https://github.com/DheerajShrivastav" },
