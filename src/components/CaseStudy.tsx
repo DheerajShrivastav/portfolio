@@ -153,28 +153,76 @@ export function Screens({ items }: { items: { src: string; alt: string; caption:
     );
 }
 
-// Drawn connectors for the case-study diagrams: 2px strokes to match the box borders, square ends like the icon set.
-const arrowPaths = {
-    right: "M3 8h33M30 2l6 6-6 6",
-    "both-h": "M5 8h30M10 3 5 8l5 5M30 3l5 5-5 5",
-    down: "M8 3v25M2 22l6 6 6-6",
-    "both-v": "M8 5v22M3 10l5-5 5 5M3 22l5 5 5-5",
+// Diagram parts for the case studies. A box is paper with an ink border; the one core part of a diagram is a cobalt
+// block with white text. `cols` sets the title and note side by side from md up.
+export function DiagramBox({
+    title,
+    note,
+    core = false,
+    cols = "",
+    className = "",
+}: {
+    title: string;
+    note: ReactNode;
+    core?: boolean;
+    cols?: string;
+    className?: string;
+}) {
+    return (
+        <div
+            className={`border-2 px-4 py-4 ${core ? "border-cobalt bg-cobalt text-white" : "border-ink bg-paper text-ink"} ${
+                cols && `md:grid md:items-baseline md:gap-x-6 ${cols}`
+            } ${className}`}
+        >
+            <p className="text-lg font-extrabold leading-tight tracking-[-0.02em]">{title}</p>
+            <p className={`mt-1.5 text-[15px] leading-snug [text-wrap:balance] ${cols && "md:mt-0"} ${core ? "text-cobalt-soft" : "text-ink-2"}`}>{note}</p>
+        </div>
+    );
+}
+
+const arrowHeads = {
+    left: "M7 1 1 7l6 6M1 7h7",
+    right: "M1 1l6 6-6 6M0 7h7",
+    up: "M1 7l6-6 6 6M7 1v7",
+    down: "M1 1l6 6 6-6M7 0v7",
 } as const;
 
-export function DiagramArrow({ dir, className = "" }: { dir: keyof typeof arrowPaths; className?: string }) {
-    const vertical = dir === "down" || dir === "both-v";
+function ArrowHead({ to }: { to: keyof typeof arrowHeads }) {
+    const vertical = to === "up" || to === "down";
     return (
         <svg
-            className={`shrink-0 ${vertical ? "w-4 h-8" : "w-10 h-4"} ${className}`}
-            viewBox={vertical ? "0 0 16 32" : "0 0 40 16"}
+            className={`shrink-0 overflow-visible ${vertical ? "w-3.5 h-2" : "w-2 h-3.5"}`}
+            viewBox={vertical ? "0 0 14 8" : "0 0 8 14"}
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="square"
-            aria-hidden="true"
         >
-            <path d={arrowPaths[dir]} />
+            <path d={arrowHeads[to]} />
         </svg>
+    );
+}
+
+// A 2px shaft that fills the space it is given, so its tips land on the borders of the boxes it joins.
+// It points right (x) or down (y); `both` adds a head at the other end.
+export function Connector({ axis, both = false, className = "" }: { axis: "x" | "y"; both?: boolean; className?: string }) {
+    const x = axis === "x";
+    return (
+        <span className={`flex items-center text-ink ${x ? "" : "flex-col"} ${className}`} aria-hidden="true">
+            {both && <ArrowHead to={x ? "left" : "up"} />}
+            <span className={`flex-1 bg-current ${x ? "h-0.5" : "w-0.5"}`} />
+            <ArrowHead to={x ? "right" : "down"} />
+        </span>
+    );
+}
+
+// The link between two stacked boxes: the connector runs down a 56px gutter with its label beside it.
+export function StackedConnector({ label, both }: { label: string; both?: boolean }) {
+    return (
+        <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center h-12" aria-hidden="true">
+            <Connector axis="y" both={both} className="h-full justify-self-center" />
+            <span className="text-[15px] text-ink-3">{label}</span>
+        </div>
     );
 }
 
