@@ -2,9 +2,9 @@ import Link from "next/link";
 import { work } from "@/content/site";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
 
-// The first four are the evidence (two at work, own product, open source); hackathon and solo builds sit below, compact.
-const featured = work.slice(0, 4);
-const earlier = work.slice(4);
+// The first five are the evidence (two at work, two own products, open source); hackathon and solo builds sit below, compact.
+const featured = work.slice(0, 5);
+const earlier = work.slice(5);
 
 export default function Work() {
     return (
@@ -12,7 +12,7 @@ export default function Work() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-4 border-t-2 border-ink pt-6 mb-6">
                 <h2 className="md:col-span-4 text-display-lg font-extrabold">Work</h2>
                 <p className="md:col-span-6 md:col-start-6 text-lg text-ink-2 leading-relaxed max-w-[52ch] md:pt-3">
-                    Shipped at work first, then what I build on my own. Work code is private; everything else links to code you can read.
+                    Shipped at work first, then what I build on my own. Work code and Personal AI OS are private; everything else links to code you can read.
                 </p>
             </div>
 

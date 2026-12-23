@@ -33,7 +33,7 @@ export interface WorkItem {
     links: WorkLink[];
 }
 
-// Kept sorted by `no` below, so the order on the page is the numbering: work, the voice agent, own product, open source, then earlier builds.
+// Kept sorted by `no` below, so the order on the page is the numbering: work, the voice agent, own products, open source, then earlier builds.
 const workItems: WorkItem[] = [
     {
         no: "01",
@@ -71,6 +71,21 @@ const workItems: WorkItem[] = [
     },
     {
         no: "04",
+        slug: "personal-ai-os",
+        name: "Personal AI OS",
+        headline: "Agents research and draft; nothing goes out without my approval",
+        context: "Own project · runs locally · private code",
+        description:
+            "My own project, running on my Mac. One assistant hands research and writing to specialist agents, and anything that would go out (drafts, edits, form answers) waits for my review. It never sends or submits anything itself. Designed and directed by me, built with Claude Code; 394 unit and 123 integration tests.",
+        challenge:
+            "Agent runs span many steps and outside services, so a restart must not lose or repeat a step, and the model must not make facts up.",
+        solution:
+            "A Postgres-backed workflow runner saves every step, with retries, leases and resume after a restart. Research claims must cite a page the agent actually opened, and résumé rewrites that add a new number or technology are reverted.",
+        tech: ["TypeScript", "Next.js", "PostgreSQL", "Prisma", "Claude Agent SDK", "Zod", "Vitest", "Testcontainers"],
+        links: [],
+    },
+    {
+        no: "05",
         slug: "jam-nodes",
         name: "jam-nodes",
         headline: "Open-source workflow-automation framework (wespreadjam, 200+ stars)",
@@ -102,7 +117,7 @@ const workItems: WorkItem[] = [
         links: [],
     },
     {
-        no: "06",
+        no: "07",
         slug: "aws-deploy-ai",
         name: "AWS Deploy AI",
         headline: "Natural-language AWS deployments",
@@ -116,7 +131,7 @@ const workItems: WorkItem[] = [
         links: [{ label: "Code", href: "https://github.com/DheerajShrivastav/aws-deploy-ai" }],
     },
     {
-        no: "05",
+        no: "06",
         slug: "latch",
         name: "Latch",
         headline: "Real-time multiplayer browser game; won Shapecraft (Shape L2 × Alchemy)",
@@ -133,7 +148,7 @@ const workItems: WorkItem[] = [
         ],
     },
     {
-        no: "07",
+        no: "08",
         slug: "event-horizon",
         name: "Event Horizon",
         headline: "AI-assisted grant platform",
@@ -153,7 +168,7 @@ export const work: WorkItem[] = [...workItems].sort((a, b) => a.no.localeCompare
 // Third-party recognition, each one checkable. Shown as one strip under the hero and as one line on the résumé.
 export const recognition: { title: string; detail: string; href?: string }[] = [
     { title: "Humanity Protocol developer grant", detail: "Awarded to build DappDrop", href: "/projects/dappdrop" },
-    { title: "Hackathon winner: Shapecraft", detail: "Shape L2 × Alchemy, with Latch", href: "/#work-05" },
+    { title: "Hackathon winner: Shapecraft", detail: "Shape L2 × Alchemy, with Latch", href: "/#work-06" },
     { title: "Ethereum.org writers' cohort", detail: "Member" },
 ];
 
