@@ -105,7 +105,7 @@ const workItems: WorkItem[] = [
         no: "02",
         slug: "voice-agent",
         name: "Real-time voice agent",
-        headline: "In production for patients and doctors; 65% less manual physician work",
+        headline: "In production for patients and doctors; 65% less physician intervention",
         context: "At work · co-built · in production · private code",
         description:
             "Holds live voice conversations with patients and doctors and helps with their daily workflow: self-assessments, answers from a curated dataset, and personalized reports that doctors approve. Works in any language Gemini Live supports, switching mid-conversation.",

@@ -9,7 +9,7 @@ const indexed = work.slice(0, 3).map((item) => ({
     href: item.caseStudy ?? `/#work-${item.no}`,
     meta: {
         "01": "In production · ~3 manual hand-offs removed per report",
-        "02": "In production · 65% less manual physician work",
+        "02": "In production · 65% less physician intervention",
         "03": "Founder · Humanity grant · 266 tests",
     }[item.no],
 }));
