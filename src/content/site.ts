@@ -55,10 +55,10 @@ const workItems: WorkItem[] = [
         no: "03",
         slug: "dappdrop",
         name: "DappDrop",
-        headline: "Sybil-resistant on-chain rewards protocol",
-        context: "Founder · testnet",
+        headline: "Web3 quest campaigns with the reward locked in escrow first",
+        context: "Founder · public beta on testnet",
         description:
-            "My own product, pre-launch on Sepolia testnet. Escrowed ERC-20/721/1155 rewards settle via Merkle proofs after participants complete verified tasks. Built with AI coding agents behind a gate I set up: 240 unit + 26 invariant tests and Slither/Aderyn static analysis.",
+            "My own product, in public beta on Sepolia testnet. A campaign can't open until its reward is in place, and escrowed ERC-20/721/1155 rewards settle via Merkle proofs after it ends. Built with AI coding agents behind a gate I set up: 291 unit + 29 invariant tests and Slither/Aderyn static analysis.",
         challenge:
             "ERC-20 escrow is one shared balance across campaigns, so a late claim on an already-swept campaign could be paid out of another campaign's funds.",
         solution:
@@ -199,7 +199,7 @@ export const experience: Role[] = [
         role: "Founder",
         company: "DappDrop",
         period: "Jul 2025 – Present",
-        summary: "My own product: a Sybil-resistant on-chain rewards protocol, pre-launch on Sepolia testnet and backed by a developer grant from Humanity Protocol.",
+        summary: "My own product: Web3 quest campaigns with the reward locked in escrow first. In public beta on Sepolia testnet and backed by a developer grant from Humanity Protocol.",
         work: ["03"],
         stack: ["Solidity", "Foundry", "EIP-712", "Merkle proofs", "Next.js", "PostgreSQL", "The Graph"],
     },

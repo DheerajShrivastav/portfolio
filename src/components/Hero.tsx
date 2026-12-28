@@ -10,7 +10,7 @@ const indexed = work.slice(0, 3).map((item) => ({
     meta: {
         "01": "In production · ~3 manual hand-offs removed per report",
         "02": "In production · 65% less physician intervention",
-        "03": "Founder · Humanity grant · 266 tests",
+        "03": "Founder · Humanity grant · 320 tests",
     }[item.no],
 }));
 

@@ -42,8 +42,8 @@ function DappDropDiagram() {
           cols={partCols}
           note={
             <>
-              <span className="font-semibold text-ink">Next.js app + workers.</span> Login, task checks, EIP-712 signer, subgraph with RPC fallback, keeper,{" "}
-              <span className="whitespace-nowrap">relayer (not live yet)</span>
+              <span className="font-semibold text-ink">Next.js app + workers.</span> Login, task checks, EIP-712 signer and a subgraph with RPC fallback. Keeper and
+              relayer are built, <span className="whitespace-nowrap">not live yet.</span>
             </>
           }
         />
@@ -66,7 +66,7 @@ function DappDropDiagram() {
 
 const title = "DappDrop case study | Dheeraj Shrivastav";
 const description =
-  "How I designed a Sybil-resistant on-chain rewards protocol: escrow and Merkle settlement, EIP-712 attestations, fitting under EIP-170, and the fund-drain bug an invariant test caught before launch.";
+  "How I designed DappDrop, Web3 quest campaigns with the reward locked in escrow first: EIP-712 task checks, Merkle payouts and the fund-drain bug a test caught.";
 
 // Page-level openGraph replaces the inherited one, so the site share card is named explicitly.
 const shareImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "Dheeraj Shrivastav, Product Engineer" };
@@ -86,10 +86,10 @@ const FINDINGS = `${CONTRACTS}/blob/dev/docs/SECURITY_FINDINGS.md`;
 
 const facts = [
   { label: "Role", value: "Founder; architecture and security model" },
-  { label: "Status", value: "Pre-launch, Sepolia testnet. No external audit yet." },
+  { label: "Status", value: "Public beta, Sepolia testnet. No external audit yet." },
   { label: "Contracts", value: "Solidity, Foundry, OpenZeppelin" },
   { label: "Off-chain", value: "Next.js 15, Prisma, PostgreSQL, The Graph" },
-  { label: "Tests", value: "240 unit + 26 invariant (default branch)" },
+  { label: "Tests", value: "291 unit + 29 invariant (contracts v0.7.1)" },
 ];
 
 export default function DappDropCaseStudy() {
@@ -97,8 +97,8 @@ export default function DappDropCaseStudy() {
     <CaseStudyShell>
       <CaseHeader
         no="03"
-        title="DappDrop: on-chain rewards held in escrow and settled by Merkle proof"
-        intro="Projects run reward campaigns, participants complete verified tasks, and escrowed ERC-20, ERC-721 and ERC-1155 rewards settle on-chain after the campaign ends. This page covers the decisions that shaped it and the bugs the test suite caught."
+        title="DappDrop: Web3 quest campaigns with the reward locked in escrow first"
+        intro="A project locks its reward in escrow, people complete tasks, and winners claim ERC-20, ERC-721 or ERC-1155 rewards on-chain after the campaign ends. This page covers the decisions that shaped it and the bugs caught before real money was involved."
         links={[
           { label: "Live app (testnet)", href: LIVE },
           { label: "Contracts repo", href: CONTRACTS },
@@ -127,8 +127,8 @@ export default function DappDropCaseStudy() {
             },
             {
               src: "/projects/dappdrop/security.jpg",
-              alt: "DappDrop security page headed \"Check our work.\", stating it is not audited by a third party yet, with a status line and a diagram of host wallet, escrow contract and participant wallets.",
-              caption: "Security page. It says plainly that the contracts aren't audited, and shows who can move the reward.",
+              alt: "DappDrop security page: a status line reading public beta, not audited yet and one key holds every platform role, above a diagram of host wallet, escrow contract and participant wallets headed \"Where your reward sits, and who can move it\".",
+              caption: "Security page. It says plainly that the contracts aren't audited and that one key holds every platform role, and shows who can move the reward.",
             },
           ]}
         />
@@ -140,8 +140,13 @@ export default function DappDropCaseStudy() {
           diluted. And participants have to trust the host: a host can let people do the work, then cancel or never pay.
         </p>
         <p>
-          DappDrop&apos;s answer is to lock rewards in escrow up front, verify tasks off-chain with signed attestations,
-          and settle on-chain so that once rewards are committed, the host can&apos;t take them back.
+          DappDrop&apos;s answer to the host problem is escrow. The reward goes into the contract before the campaign
+          opens, and once anyone has joined, the host can&apos;t cancel. They get back only what is still unclaimed 30 days
+          after closing.
+        </p>
+        <p>
+          Against bots, a host can make a campaign verified-humans-only, which allows one wallet per person. That check is
+          optional, and no tool stops every bot.
         </p>
       </Section>
 
@@ -149,7 +154,7 @@ export default function DappDropCaseStudy() {
         <DappDropDiagram />
         <p>
           The core contract handles the campaign lifecycle (Draft → Open → Ended → Closed, or Cancelled), escrow and
-          claims. Reward modes beyond Merkle payouts, NFT custody and fees live in separately deployed satellite
+          claims. Reward modes beyond Merkle payouts, NFT settlement and fees live in separately deployed satellite
           contracts. The contracts are not upgradeable, by design.
         </p>
       </Section>
@@ -164,6 +169,13 @@ export default function DappDropCaseStudy() {
             and claims open only after a 24-hour dispute window.
           </Decision>
           <Decision
+            title="A campaign can't open until its reward is in place"
+            why="The site promised that the reward goes in first, but a review found the contract would open a campaign with nothing locked. A promise people rely on belongs in the contract, not only in the copy."
+          >
+            Opening fails until tokens or NFTs are in escrow, or the host has declared an off-chain reward, which the app
+            doesn&apos;t offer yet. Once a campaign is funded, its reward token can&apos;t be swapped.
+          </Decision>
+          <Decision
             title="The dispute window re-arms only when the root actually changes"
             why="A review caught that re-publishing the same root would restart the clock, letting a host keep claims locked indefinitely while looking active. Now only a genuinely different root restarts it."
           >
@@ -173,7 +185,8 @@ export default function DappDropCaseStudy() {
             title="Signed attestations instead of hosts marking tasks done"
             why="Off-chain tasks (Discord, Telegram, proof-of-humanity) can't be checked on-chain, so a backend signer verifies them. A per-(participant, campaign, task) version counter blocks replays, and the EIP-712 domain binds each signature to one deployment."
           >
-            Task completion is recorded on-chain only through an EIP-712 attestation from the SIGNER_ROLE service.
+            A task is recorded as done only with an EIP-712 attestation from the SIGNER_ROLE service, or by the
+            contract&apos;s own balance check for token-holding tasks.
           </Decision>
           <Decision
             title="Satellite modules to stay under Ethereum's 24 KB contract limit"
@@ -190,7 +203,7 @@ export default function DappDropCaseStudy() {
         </div>
       </Section>
 
-      <Section title="Bugs the tests caught">
+      <Section title="Bugs caught before real money was involved">
         <div className="space-y-10">
           <Finding severity="High severity" title="Cross-campaign escrow drain">
             <p>
@@ -203,11 +216,21 @@ export default function DappDropCaseStudy() {
               launch. Claims now revert once a campaign is swept, with a regression test for this exact path.
             </p>
           </Finding>
+          <Finding severity="High severity" title="A host could close without paying anyone">
+            <p>
+              Where winners are paid from a published list, a host could close the finished campaign without ever
+              publishing one. Nobody could claim after that, and 30 days later the host could take the whole reward back.
+            </p>
+            <p>
+              An internal red-team review of the site&apos;s promises found it, not a test. The contract now refuses to
+              close a campaign that still owes its winners a list, and the new tests fail when the fix is taken out.
+            </p>
+          </Finding>
           <Finding severity="Critical" title="Tasks that participants could self-complete">
             <p>
               <code className="font-mono text-[0.92em] text-ink">completeTask</code> let any wallet mark social and
-              proof-of-humanity tasks as done by itself. Those tasks now require a signed attestation. The fix is merged and
-              waiting for the pre-launch redeploy.
+              proof-of-humanity tasks as done by itself. Those tasks now require a signed attestation. The fix has been live
+              since October 2026 (v0.7.0).
             </p>
           </Finding>
         </div>
@@ -216,23 +239,30 @@ export default function DappDropCaseStudy() {
       <Section title="How I verify work">
         <p>
           AI coding agents write much of DappDrop&apos;s code to my specs. I own the architecture, the security model, and
-          the gate nothing merges without:
+          the gate nothing is deployed without:
         </p>
         <Bullets
           items={[
-            "Foundry unit tests plus stateful-fuzz invariant suites for escrow solvency, NFT inventory and attestation replay.",
+            "Foundry unit tests plus stateful-fuzz invariant suites for escrow solvency, NFT inventory, attestation replay and opening only with a reward in place.",
             "Negative controls: deliberately breaking a fix to prove the invariant actually fails without it.",
             "Slither and Aderyn static analysis, with every finding and its status recorded in the security findings log.",
-            "Honest claims: no external audit has been done, so nothing on the site says \"audited\".",
+            "Honest claims: every campaign rule on the site links to the deployed code that enforces it, and nothing says \"audited\", because no external audit has been done.",
           ]}
         />
       </Section>
 
       <Section title="Status and what's next">
         <p>
-          DappDrop runs on Sepolia testnet with internal test campaigns only, with no real users yet. A batch of
-          pre-launch security fixes is waiting for a redeploy, and the gasless claim relayer is built but not yet
-          switched on. No external audit has been done yet.
+          DappDrop is in public beta on Sepolia testnet, with internal test campaigns only and no real users yet. Version
+          0.7.1 went live on 25 December 2026 with every fix on this page, and its source is verified on Etherscan.
+        </p>
+        <p>
+          Before mainnet it needs an external audit, and separate keys for the platform roles that one key holds today. The
+          keeper that ends campaigns on schedule and the gasless claim relayer are built but not switched on.
+        </p>
+        <p>
+          One limit is by design: a host can still publish an unfair winners list. It stays public for 24 hours before
+          claims open, so people can flag it, but the contract can&apos;t judge what is fair.
         </p>
       </Section>
 
