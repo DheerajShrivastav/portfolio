@@ -29,7 +29,7 @@ Visitors arrive from a resume link, a cold message to a founder, LinkedIn or Git
 
 - Routes: `/` (hero, experience, projects, open source, skills, contact), `/projects/voice-agent` and `/projects/dappdrop` (case studies), plus resume PDFs at `/resume/*.pdf`.
 - Next.js 14 App Router, Tailwind, framer-motion, kbar (⌘K palette, optional to keep). Deployed on Vercel.
-- All copy is fact-checked against code and the owner's statements. Do not add claims, metrics, users or customers. The voice agent has no latency or cost numbers. DappDrop is pre-launch on testnet, with no real users and no external audit.
+- All copy is fact-checked against code and the owner's statements. Do not add claims, metrics, users or customers. The voice agent has no latency or cost numbers. DappDrop is in public beta on testnet, with no real users and no external audit.
 - The employer name may appear only in the job history, never as his identity.
 - Must keep: Lighthouse accessibility at 100, prefers-reduced-motion support, no horizontal overflow at 390px, and performance that stays fast.
 
