@@ -58,7 +58,7 @@ const workItems: WorkItem[] = [
         headline: "Web3 quest campaigns with the reward locked in escrow first",
         context: "Founder · public beta on testnet",
         description:
-            "My own product, in public beta on Sepolia testnet. A campaign can't open until its reward is in place, and escrowed ERC-20/721/1155 rewards settle via Merkle proofs after it ends. Built with AI coding agents behind a gate I set up: 291 unit + 29 invariant tests and Slither/Aderyn static analysis.",
+            "My own product, in public beta on Sepolia testnet. A campaign can't open until its reward is in place, and winners claim ERC-20/721/1155 rewards from escrow after it ends. Built with AI coding agents behind a gate I set up: 291 unit + 29 invariant tests and Slither/Aderyn static analysis.",
         challenge:
             "ERC-20 escrow is one shared balance across campaigns, so a late claim on an already-swept campaign could be paid out of another campaign's funds.",
         solution:

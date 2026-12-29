@@ -55,7 +55,7 @@ function DappDropDiagram() {
           cols={partCols}
           note={
             <>
-              <span className="font-semibold text-white">Web3Campaigns contract.</span> Escrow and claims, plus NFT, reward and fee modules. Not upgradeable.
+              <span className="font-semibold text-white">Web3Campaigns contract.</span> Escrow and claims, plus NFT and reward modules. Not upgradeable.
             </>
           }
         />
@@ -154,8 +154,13 @@ export default function DappDropCaseStudy() {
         <DappDropDiagram />
         <p>
           The core contract handles the campaign lifecycle (Draft → Open → Ended → Closed, or Cancelled), escrow and
-          claims. Reward modes beyond Merkle payouts, NFT settlement and fees live in separately deployed satellite
-          contracts. The contracts are not upgradeable, by design.
+          claims. NFT settlement and the by-rank and by-points payouts live in separately deployed satellite contracts.
+          The contracts are not upgradeable, by design.
+        </p>
+        <p>
+          The steps above show a campaign paid from a winners list. By-rank and by-points payouts need no list: the
+          contract works them out itself. A fee module exists in the code but isn&apos;t deployed, so there is no platform
+          fee during the beta.
         </p>
       </Section>
 
@@ -170,10 +175,10 @@ export default function DappDropCaseStudy() {
           </Decision>
           <Decision
             title="A campaign can't open until its reward is in place"
-            why="The site promised that the reward goes in first, but a review found the contract would open a campaign with nothing locked. A promise people rely on belongs in the contract, not only in the copy."
+            why="People do the work before they are paid, so the reward has to be there before they start. A promise they rely on belongs in the contract, not only in the copy."
           >
-            Opening fails until tokens or NFTs are in escrow, or the host has declared an off-chain reward, which the app
-            doesn&apos;t offer yet. Once a campaign is funded, its reward token can&apos;t be swapped.
+            Opening fails until the contract holds the tokens or NFTs, or the host&apos;s written promise of an off-chain
+            prize, which the app doesn&apos;t offer yet.
           </Decision>
           <Decision
             title="The dispute window re-arms only when the root actually changes"
